@@ -13,8 +13,8 @@
 // limitations under the License.
 
 // The app bar's context omnibox: the address bar of the cluster surface, where the
-// cluster is the address. One white pill: on the left the cluster chip, then a divider,
-// then the Chat and Dashboard tabs. In the chip the server icon, carrying the window's
+// cluster is the address. One white pill: on the left the cluster chip, then the
+// Chat and Dashboard tabs. In the chip the server icon, carrying the window's
 // cluster's verdict, opens its status; a press anywhere else there opens the cluster
 // picker, which switches the window's cluster and leads to the Clusters dialog.
 import { Button } from '@kubetail/ui/elements/button';
@@ -87,8 +87,8 @@ function StatusButton({ anchorRef }: { anchorRef: RefObject<HTMLElement | null> 
 
 // The rest of the chip after the status button, reading the window's cluster with its TLS
 // badge, or why there is none. It fills the chip's height and holds its gap and right
-// padding; its hit area reaches over the pill's 3px above and below and the 4px gap up to
-// the divider, so a press anywhere there lands on it. In a narrow omnibox the name
+// padding; its hit area reaches over the pill's 3px above and below and half the 4px gap
+// before the tabs, so a press anywhere there lands on it. In a narrow omnibox the name
 // truncates first and the badge shrinks to its icon, so the warning stays; the connecting
 // and empty states draw their icon alone, their words left to the button's name. With no
 // cluster it also draws the bare icon, where the status button would be.
@@ -132,7 +132,7 @@ function ClusterTrigger({ anchorRef }: { anchorRef: RefObject<HTMLElement | null
         aria-label={name}
         className={cn(
           HIT_AREA_CLASS,
-          'flex h-full min-w-0 items-center rounded-full pr-2.5 after:-inset-y-0.75 after:-right-1',
+          'flex h-full min-w-0 items-center rounded-full pr-2.5 after:-inset-y-0.75 after:-right-0.5',
           // With no status button, the bare icon takes its place and the hit area its
           // reach over the chip's and the pill's left padding.
           hasCluster ? 'pl-1.5 after:left-0' : 'after:-left-2.5 @max-[14rem]:after:-left-1',
@@ -184,10 +184,9 @@ export function ContextOmnibox() {
       )}
     >
       <ClusterChip anchorRef={boxRef} />
-      <div aria-hidden className="h-4.5 w-px shrink-0 bg-sidebar-border" />
-      {/* Its hit area covers the divider and the gap after it, the pill's right padding,
+      {/* Its hit area covers the other half of the gap before it, the pill's right padding,
       and its 3px above and below. */}
-      <ModeTabs className={cn(HIT_AREA_CLASS, 'flex-1 after:-inset-y-0.75 after:-right-1 after:-left-1.25')} />
+      <ModeTabs className={cn(HIT_AREA_CLASS, 'flex-1 after:-inset-y-0.75 after:-right-1 after:-left-0.5')} />
     </div>
   );
 }
