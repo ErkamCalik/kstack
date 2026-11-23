@@ -30,3 +30,8 @@ export function AppBarButton({ className, ...props }: ComponentProps<typeof Butt
 export function AppBarDivider({ className }: { className?: string }) {
   return <div className={cn('h-4.5 w-px shrink-0 bg-sidebar-border', className)} aria-hidden />;
 }
+
+// A muted, round track grouping related app bar buttons; it echoes the omnibox's mode tabs.
+export function AppBarCapsule({ className, ...props }: ComponentProps<'div'>) {
+  return <div className={cn('flex h-8 items-center gap-0.5 rounded-full bg-muted p-0.5', className)} {...props} />;
+}
