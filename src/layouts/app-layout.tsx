@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // The main window's layout, mounted once by the pathless `_app` route: the app bar
-// over a row holding the left sidebar, the routed page and the right sidebar. Secondary windows
+// over an inset box holding the left sidebar, the routed page and the right sidebar. Secondary windows
 // get their own sidebar-less layout alongside this one.
 //
 // Every band is a flex item, so the sidebar and the page start below the chrome by
@@ -86,24 +86,29 @@ export function AppLayout() {
                       <SidebarProvider
                         open={sidebarOpen}
                         onOpenChange={setSidebarOpen}
-                        className="h-(--app-min-h) min-h-0 flex-col"
+                        className="h-(--app-min-h) min-h-0 flex-col bg-app-bar"
                       >
                         <AppBar />
-                        {/* `relative`: too narrow for the sidebar beside the page, `LeftSidebar`
-                      floats it over this row as a drawer. `overflow-clip`: the three items' minimum
-                      widths can sum past a narrow window, and an absolute element with no
-                      nearer positioned ancestor anchors here, past `main`'s clip. `@container`:
-                      the left sidebar caps its width by the row's (`leftSidebarRoom`). */}
-                        <div className="@container relative flex min-h-0 flex-1 overflow-clip">
-                          <LeftSidebar nav={onDashboard ? <DashboardResourceNav /> : <ChatNav mode="chat" />} />
-                          <main
-                            ref={pageRef}
-                            className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background"
-                            style={{ minWidth: pageMinWidth }}
-                          >
-                            <Outlet />
-                          </main>
-                          <RightSidebar page={pageRef} />
+                        {/* The gutter, the bar's colour, insetting the box 8px from the window's
+                      left, right and bottom edges. */}
+                        <div className="flex min-h-0 flex-1 px-2 pb-2">
+                          {/* The inset box. `relative`: too narrow for the sidebar beside the page,
+                        `LeftSidebar` floats it over this box as a drawer. `overflow-clip`: the three
+                        items' minimum widths can sum past a narrow window, an absolute element with
+                        no nearer positioned ancestor anchors here, past `main`'s clip, and the
+                        children clip to the rounded corners. `@container`: the left sidebar caps
+                        its width by the box's (`leftSidebarRoom`). */}
+                          <div className="@container relative flex min-h-0 flex-1 overflow-clip rounded-xl border border-border shadow-[0_1px_1px_rgb(0_0_0/0.1),0_1px_1.5px_rgb(0_0_0/0.1)]">
+                            <LeftSidebar nav={onDashboard ? <DashboardResourceNav /> : <ChatNav mode="chat" />} />
+                            <main
+                              ref={pageRef}
+                              className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background"
+                              style={{ minWidth: pageMinWidth }}
+                            >
+                              <Outlet />
+                            </main>
+                            <RightSidebar page={pageRef} />
+                          </div>
                         </div>
                       </SidebarProvider>
                     </ClusterNamespacesProvider>

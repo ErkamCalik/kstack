@@ -44,7 +44,7 @@
   --sidebar-accent-foreground: #402318;
   --sidebar-border: #ccd5e2;
   --sidebar-ring: #9f5436;
-  --app-bar: #dbe2ec;
+  --app-bar: #f2f3fa;
   --app-bar-hover: rgba(23, 23, 23, 0.06);
   /* A log line's colours are fancy-ansi's defaults but where the theme's background would
      drown them: white on the light one. */
@@ -104,16 +104,6 @@
   --color-app-bar: var(--app-bar);
   --color-app-bar-hover: var(--app-bar-hover);
 
-  /*
-   * The memory brain's save pulse (`MemoryButton` in context-omnibox/omnibox.tsx): a primary
-   * copy of the icon over the muted base, revealed from the bottom while it grows,
-   * flashed twice at its largest, then shrunk and faded out. The icon is 16px
-   * (Button's default `size-4`), so 1.5 is the 24px peak the design calls for.
-   * The fade is its reduced-motion stand-in: no growth or reveal, the same 1.4s.
-   */
-  --animate-memory-save-pulse: memory-save-pulse 1.4s ease-out both;
-  --animate-memory-save-fade: memory-save-fade 1.4s ease-out both;
-
   /* A working answer's *Working 8s* label: a band of foreground sweeping across `text-shimmer`. */
   --animate-shimmer: shimmer 2s linear infinite;
 
@@ -123,49 +113,6 @@
     }
     to {
       background-position: -100% 0;
-    }
-  }
-
-  @keyframes memory-save-pulse {
-    0% {
-      clip-path: inset(100% 0 0 0);
-      opacity: 1;
-      scale: 1;
-    }
-    55% {
-      clip-path: inset(0);
-      opacity: 1;
-      scale: 1.5;
-    }
-    65% {
-      opacity: 0.35;
-    }
-    72% {
-      opacity: 1;
-    }
-    79% {
-      opacity: 0.35;
-    }
-    86% {
-      clip-path: inset(0);
-      opacity: 1;
-      scale: 1.5;
-    }
-    100% {
-      clip-path: inset(0);
-      opacity: 0;
-      scale: 1;
-    }
-  }
-
-  @keyframes memory-save-fade {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    30%,
-    70% {
-      opacity: 1;
     }
   }
 }
